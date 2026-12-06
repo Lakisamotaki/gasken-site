@@ -25,6 +25,7 @@ html.intro-on{overflow:hidden}
 @keyframes faceIn{0%{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--rot)) scale(1.25)}70%{opacity:1;transform:translate(0,2px) scale(.97)}100%{opacity:1;transform:none}}
 
 /* ===== Header logo ===== */
+.logo picture{display:block}
 .logo img{height:42px;width:auto;mix-blend-mode:multiply;display:block;object-view-box:inset(28.3% 2.4% 15.5% 2.3%)}
 @media(max-width:700px){.logo img{height:34px}}
 footer.site .logo-txt{font-family:var(--mono);letter-spacing:.22em;font-weight:700;color:#fff;font-size:20px}
@@ -88,7 +89,7 @@ body:before{content:"";position:fixed;left:0;right:0;top:0;top:-100px;height:cal
 body{background-color:#0a1220!important}
 h1,h2,h3,.f label,.steps b,.cmp td:first-child,.cmp td.us,.logo{color:#eef4fb}
 header.site{background:rgba(10,18,32,.94);border-bottom-color:#3a5578}
-.logo img{mix-blend-mode:normal;background:#f7f9fb;padding:3px 8px;box-sizing:content-box;height:34px}
+.logo img{mix-blend-mode:normal}
 nav.main a{color:var(--muted)}
 nav.main a:hover,nav.main a.active{background:#13223a;border-color:#9fc3ea;color:#eef4fb}
 nav.main{background:#0a1220}
