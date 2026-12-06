@@ -125,3 +125,14 @@ img.onload = async () => {
   const apply=()=>{ raf=0; layers.forEach(l=>{ const d=+l.dataset.depth||4; l.style.transform=`translate3d(${(-tx*d).toFixed(1)}px,${(-ty*d).toFixed(1)}px,0)`; }); };
   addEventListener('mousemove',e=>{ tx=e.clientX/innerWidth*2-1; ty=e.clientY/innerHeight*2-1; if(!raf) raf=requestAnimationFrame(apply); },{passive:true});
 })();
+
+/* theme switch: auto / light / dark (saved in this browser) */
+(()=>{ const root=document.documentElement, mq=matchMedia('(prefers-color-scheme: dark)');
+  const get=()=>{ try{return localStorage.getItem('gskTheme')||'auto'}catch(e){return 'auto'} };
+  const apply=()=>{ const t=get(); root.setAttribute('data-theme', t==='dark'||(t==='auto'&&mq.matches)?'dark':'light');
+    document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.themeSet===t)); };
+  document.addEventListener('click',e=>{ const b=e.target.closest('[data-theme-set]'); if(!b) return;
+    try{ b.dataset.themeSet==='auto'?localStorage.removeItem('gskTheme'):localStorage.setItem('gskTheme',b.dataset.themeSet) }catch(e){}
+    apply(); });
+  mq.addEventListener?mq.addEventListener('change',apply):mq.addListener(apply);
+  apply(); })();
