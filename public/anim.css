@@ -197,19 +197,10 @@ footer.site{border-top-width:1px}
 details.lang .lang-menu a.on{box-shadow:inset 1px 0 0 var(--teal)}
 .cmp thead th.us,html[data-theme=dark] .cmp thead th.us{box-shadow:inset 0 -1px 0 var(--teal)}
 .logo-mark,.logo-mark:after{border-width:1px}
-/* font test options (secret footer switch) */
+/* Font: Osifont (ISO 3098 drawing lettering) everywhere, chosen by Kiki 2026-12-06 */
 @font-face{font-family:"Osifont";src:url(/osifont.woff2) format("woff2");font-display:swap}
-html[data-font=b]{--sans:"Barlow",system-ui,sans-serif;--head:"Osifont","Barlow",sans-serif;--mono:"Osifont",ui-monospace,monospace}
-html[data-font=c]{--sans:"Osifont",system-ui,sans-serif;--head:"Osifont",sans-serif;--mono:"Osifont",ui-monospace,monospace}
-html[data-font=d]{--sans:"B612",system-ui,sans-serif;--head:"B612",system-ui,sans-serif;--mono:"B612 Mono",ui-monospace,monospace}
-html[data-font=e]{--sans:"Share Tech",system-ui,sans-serif;--head:"Share Tech",system-ui,sans-serif;--mono:"Share Tech Mono",ui-monospace,monospace}
-html[data-font=b] h1,html[data-font=b] h2,html[data-font=c] h1,html[data-font=c] h2{font-weight:400;letter-spacing:0}
-html[data-font=c] body{font-size:17px}
-html[data-font] body,html[data-font] details.lang .lang-menu a{font-family:var(--sans)}
-html[data-font] h1,html[data-font] h2,html[data-font] h3,html[data-font] h4{font-family:var(--head)}
-html[data-font] .spec,html[data-font] .steps li:before{font-family:var(--mono)}
-.font-sw{margin-left:14px;background:none;border:0;padding:4px 6px;font:12px var(--mono);color:var(--steel);opacity:.35;cursor:pointer}
-.font-sw:hover{opacity:1;color:var(--teal)}
-.font-name{margin-left:8px;font:11px var(--mono);letter-spacing:.08em;color:var(--teal);opacity:0;transition:opacity .3s}
-.font-name.on{opacity:1}
+:root{--mono:"Osifont",ui-monospace,monospace}
+body,details.lang .lang-menu a,h1,h2,h3,h4,.spec,.steps li:before,.eyebrow,.btn,input,select,textarea,button{font-family:"Osifont",system-ui,sans-serif}
+body{font-size:17px}
+h1,h2{font-weight:400;letter-spacing:0}
 .theme-row{align-items:center}

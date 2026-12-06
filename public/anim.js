@@ -137,19 +137,3 @@ img.onload = async () => {
   mq.addEventListener?mq.addEventListener('change',apply):mq.addListener(apply);
   apply(); })();
 
-/* secret font switch (footer "Aa") */
-(function(){
-  const N={a:'A · IBM Plex Sans + Plex Mono',b:'B · Osifont (ISO drawing) + Barlow (DIN)',c:'C · Osifont everywhere',d:'D · B612 + B612 Mono (Airbus)',e:'E · Share Tech + Share Tech Mono'};
-  const K=Object.keys(N),root=document.documentElement,btn=document.querySelector('.font-sw'),lab=document.querySelector('.font-name');
-  if(!btn)return;
-  let t;
-  btn.addEventListener('click',()=>{
-    const cur=root.getAttribute('data-font')||'a',nx=K[(K.indexOf(cur)+1)%K.length];
-    try{nx==='a'?localStorage.removeItem('gskFont'):localStorage.setItem('gskFont',nx)}catch(e){}
-    if(nx==='a')root.removeAttribute('data-font');else{
-      const F=window.GSKF||{};
-      if(F[nx]&&!document.querySelector('link[data-f="'+nx+'"]')){const l=document.createElement('link');l.rel='stylesheet';l.dataset.f=nx;l.href='https://fonts.googleapis.com/css2?family='+F[nx]+'&display=swap';document.head.appendChild(l)}
-      root.setAttribute('data-font',nx)}
-    lab.textContent=N[nx];lab.classList.add('on');clearTimeout(t);t=setTimeout(()=>lab.classList.remove('on'),4000);
-  });
-})();
