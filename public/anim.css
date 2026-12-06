@@ -192,3 +192,8 @@ details.lang .lang-menu{box-shadow:none}
 .cmp thead th.us,html[data-theme=dark] .cmp thead th.us{background:transparent;color:var(--teal);box-shadow:inset 0 -2px 0 var(--teal)}
 .bad{color:var(--muted)}
 .bad:before{content:"– ";color:#b4483c}
+/* all frames 1px (Kiki 2026-12-06) */
+footer.site{border-top-width:1px}
+details.lang .lang-menu a.on{box-shadow:inset 1px 0 0 var(--teal)}
+.cmp thead th.us,html[data-theme=dark] .cmp thead th.us{box-shadow:inset 0 -1px 0 var(--teal)}
+.logo-mark,.logo-mark:after{border-width:1px}
