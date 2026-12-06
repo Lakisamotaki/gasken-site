@@ -32,7 +32,7 @@ footer.site .logo-txt{font-family:var(--mono);letter-spacing:.22em;font-weight:7
 /* ===== Photo hero ===== */
 .hero.photo{position:relative;padding:0;min-height:clamp(520px,72vh,760px);display:flex;align-items:center;color:#fff;overflow:hidden;background:#0b1626}
 .hero.photo .layer{position:absolute;inset:-14px;background:right center/cover no-repeat;will-change:transform;transition:transform .35s cubic-bezier(.2,.7,.3,1)}
-.hero.photo .bg{background-image:url(/hero-bg.webp)}.hero.photo .fg{background-image:url(/hero-fg.webp)}
+.hero.photo .bg{background-image:url(/hero-bg.webp)}.hero.photo .fg{background-image:url(/hero-fg.webp);filter:drop-shadow(0 16px 18px rgba(0,0,0,.55)) drop-shadow(0 4px 5px rgba(0,0,0,.45))}
 .hero.photo:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(9,20,36,.96) 0%,rgba(9,20,36,.85) 32%,rgba(9,20,36,.2) 62%,rgba(9,20,36,0) 80%)}
 .hero.photo:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:40px 40px;
