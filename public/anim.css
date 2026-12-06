@@ -155,3 +155,40 @@ details.lang .lang-menu a:hover{background:var(--nav-fill);color:var(--teal)}
 details.lang .lang-menu a.on{color:var(--teal);box-shadow:inset 2px 0 0 var(--teal)}
 @media(max-width:900px){details.lang{margin-left:auto;margin-right:8px}}
 html:lang(zh-CN) body,html:lang(ja) body{word-break:normal;line-break:strict}
+
+/* ===== Simplified, calmer engineering look (2026-12-06). Hairlines, one accent, no offset shadows. ===== */
+:root{--hair:#cfd7e1}
+html[data-theme=dark]{--hair:#2a3d57}
+body:before{opacity:.55}
+header.site{border-bottom:1px solid var(--navy)}
+h1{font-weight:700;letter-spacing:-.02em}
+h2{font-weight:600;letter-spacing:-.015em}
+h3,h4{font-weight:600}
+.eyebrow{font-weight:500;letter-spacing:.18em}
+.eyebrow:before{width:14px;height:1px}
+.btn{border-width:1px;letter-spacing:.06em;font-weight:500}
+.hero.photo .copy:before,.hero.photo .copy:after{display:none}
+.alt,html[data-theme=dark] .alt{background:transparent;border:0}
+main section+section{border-top:1px solid var(--hair)}
+.sheet,html[data-theme=dark] .sheet{border:0;background:transparent;padding:0;letter-spacing:.16em}
+.card,html[data-theme=dark] .card{border:1px solid var(--hair);transition:border-color .2s}
+.card:before,.card:after{display:none}
+.card:hover,html[data-theme=dark] .card:hover{box-shadow:none;transform:none;border-color:var(--navy)}
+.ic,html[data-theme=dark] .ic{background:transparent;border:1px solid var(--hair);width:40px;height:40px}
+.spec,.hud,.cta,html[data-theme=dark] .spec,html[data-theme=dark] .hud,html[data-theme=dark] .cta{border-width:1px;box-shadow:none}
+.cta{background-image:none}
+table.cmp{border:1px solid var(--navy)}
+.cmp th,.cmp td{border-color:var(--hair)}
+.tag,.jump a{border-color:var(--hair)}
+.product{border-bottom:1px solid var(--hair)}
+.product .pic{border-color:var(--hair)}
+form.quote,.thanks{border-width:1px;border-color:var(--hair)}
+.f input,.f select,.f textarea{border-color:var(--hair)}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--navy);outline:0}
+.float a{box-shadow:none;border-width:1px}
+details.lang .lang-menu{box-shadow:none}
+.titleblock,.titleblock>div{border-width:1px}
+.cmp thead th,html[data-theme=dark] .cmp thead th{background:transparent;color:var(--navy);border-bottom:1px solid var(--navy)}
+.cmp thead th.us,html[data-theme=dark] .cmp thead th.us{background:transparent;color:var(--teal);box-shadow:inset 0 -2px 0 var(--teal)}
+.bad{color:var(--muted)}
+.bad:before{content:"– ";color:#b4483c}
