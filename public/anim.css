@@ -76,11 +76,10 @@ footer.site .logo-txt{font-family:var(--mono);letter-spacing:.22em;font-weight:7
 /* ===== Slow-parallax drawing-board grid ===== */
 :root{--grid:rgba(11,37,69,.035);--grid2:rgba(11,37,69,.075)}
 body{background-image:none!important;background-color:#f7f9fb}
-body:before{content:"";position:fixed;left:0;right:0;top:0;height:calc(100vh + var(--gmax,0px));z-index:-1;pointer-events:none;will-change:transform;transform:translate3d(0,var(--gy,0px),0);
+body:before{content:"";position:fixed;left:0;right:0;top:0;top:-100px;height:calc(100vh + var(--gmax,0px));z-index:-1;pointer-events:none;will-change:transform;transform:translate3d(0,var(--gy,0px),0);
  background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
  background-size:100px 100px,100px 100px,20px 20px,20px 20px;background-position:-1px 0}
 @keyframes gridpar{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,calc(-1 * var(--gmax,0px)),0)}}
-@supports (animation-timeline: scroll()){body:before{animation:gridpar linear both;animation-timeline:scroll(root)}}
 @media (prefers-reduced-motion: reduce){body:before{animation:none!important;transform:none!important}}
 
 /* ===== Dark mode (follows the device setting) ===== */

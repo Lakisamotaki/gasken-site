@@ -103,14 +103,20 @@ img.onload = async () => {
   finish();
 };
 })();
-/* grid scrolls at ~25% of page speed (same both directions; scroll-driven in Chrome) */
+/* grid scrolls at ~25% of page speed, with spring inertia (lags, then settles) */
 (()=>{ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const K=0.25, root=document.documentElement;
-  const size=()=>root.style.setProperty('--gmax', (K*Math.max(0, root.scrollHeight-innerHeight)).toFixed(1)+'px');
+  const size=()=>root.style.setProperty('--gmax', (K*Math.max(0, root.scrollHeight-innerHeight)+200).toFixed(0)+'px');
   size(); addEventListener('resize',size); addEventListener('load',size); new ResizeObserver(size).observe(document.body);
-  if (CSS.supports && CSS.supports('animation-timeline: scroll()')) return;
-  let ticking=false; const set=()=>{ root.style.setProperty('--gy', (-scrollY*K).toFixed(1)+'px'); ticking=false; };
-  addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(set);} },{passive:true}); set(); })();
+  let cur=-scrollY*K, vel=0, raf=0, last=0;
+  const STIFF=0.025, DAMP=0.17;
+  const step=t=>{ const dt=last?Math.min(3,(t-last)/16.67):1; last=t;
+    const target=-scrollY*K; vel+=((target-cur)*STIFF - vel*DAMP)*dt; cur+=vel*dt;
+    root.style.setProperty('--gy', cur.toFixed(2)+'px');
+    if (Math.abs(target-cur)<0.05 && Math.abs(vel)<0.05){ cur=target; root.style.setProperty('--gy', cur.toFixed(2)+'px'); raf=0; last=0; return; }
+    raf=requestAnimationFrame(step); };
+  root.style.setProperty('--gy', cur.toFixed(2)+'px');
+  addEventListener('scroll',()=>{ if(!raf) raf=requestAnimationFrame(step); },{passive:true}); })();
 
 /* hero depth: gentle layer shift on mouse move, desktop only (no phone tilt) */
 (()=>{ const hero=document.querySelector('.hero.photo'); if(!hero) return;
