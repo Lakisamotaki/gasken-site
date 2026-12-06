@@ -103,7 +103,7 @@ img.onload = async () => {
   finish();
 };
 })();
-/* grid scrolls at ~50% of page speed */
+/* grid scrolls at ~25% of page speed */
 (()=>{ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let ticking=false; const set=()=>{ document.documentElement.style.setProperty('--gy', (-window.scrollY*0.5).toFixed(1)+'px'); ticking=false; };
+  let ticking=false; const set=()=>{ document.documentElement.style.setProperty('--gy', (-window.scrollY*0.25).toFixed(1)+'px'); ticking=false; };
   addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(set);} },{passive:true}); set(); })();
