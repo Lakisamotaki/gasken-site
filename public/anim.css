@@ -91,7 +91,6 @@ h1,h2,h3,.f label,.steps b,.cmp td:first-child,.cmp td.us,.logo{color:#eef4fb}
 header.site{background:rgba(10,18,32,.94);border-bottom-color:#3a5578}
 .logo img{mix-blend-mode:normal}
 nav.main a{color:var(--muted)}
-nav.main a:hover,nav.main a.active{background:#13223a;border-color:#9fc3ea;color:#eef4fb}
 nav.main{background:#0a1220}
 .btn-primary{background:#1c3f6b;border-color:#3f6b9c;color:#fff}.btn-primary:hover{background:#24507f}
 .btn-ghost{background:transparent;border-color:#9fc3ea;color:#eef4fb}
@@ -118,3 +117,33 @@ svg [fill="#0fa3a3"]{fill:#22c2c2}
 .hud svg [stroke="#0b2545"],.spec svg [stroke="#0b2545"]{stroke:#0b2545}.hud svg [fill="#0b2545"],.spec svg [fill="#0b2545"]{fill:#0b2545}.hud svg [fill="#fff"],.spec svg [fill="#fff"]{fill:#fff}
 footer.site{background-color:#060c16}
 }
+
+/* ===== Top menu: engineering callouts ===== */
+:root{--nav-ink:#0b2545;--nav-acc:#0fa3a3;--nav-fill:rgba(15,163,163,.07)}
+@media (prefers-color-scheme: dark){:root{--nav-ink:#9fc3ea;--nav-acc:#22c2c2;--nav-fill:rgba(34,194,194,.09)}}
+nav.main{counter-reset:nv;gap:6px}
+nav.main a{position:relative;counter-increment:nv;padding:10px 16px 10px 16px;border:0!important;background:transparent!important;color:var(--muted);transition:color .2s}
+/* corner registration brackets */
+nav.main a{--c:0px;background-image:
+ linear-gradient(var(--nav-ink),var(--nav-ink)),linear-gradient(var(--nav-ink),var(--nav-ink)),
+ linear-gradient(var(--nav-ink),var(--nav-ink)),linear-gradient(var(--nav-ink),var(--nav-ink)),
+ linear-gradient(var(--nav-ink),var(--nav-ink)),linear-gradient(var(--nav-ink),var(--nav-ink)),
+ linear-gradient(var(--nav-ink),var(--nav-ink)),linear-gradient(var(--nav-ink),var(--nav-ink))!important;
+ background-repeat:no-repeat!important;
+ background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%!important;
+ background-size:var(--c) 1.5px,1.5px var(--c),var(--c) 1.5px,1.5px var(--c),var(--c) 1.5px,1.5px var(--c),var(--c) 1.5px,1.5px var(--c)!important;
+ transition:color .2s,--c .25s}
+@property --c{syntax:'<length>';inherits:false;initial-value:0px}
+/* part number */
+nav.main a:before{content:counter(nv,decimal-leading-zero);position:absolute;top:-2px;left:50%;transform:translate(-50%,-4px);font-size:9px;letter-spacing:.12em;color:var(--nav-acc);opacity:0;transition:opacity .2s,transform .25s}
+/* dimension line with end ticks */
+nav.main a:after{content:"";position:absolute;left:8px;right:8px;bottom:3px;height:7px;
+ background:linear-gradient(var(--nav-acc),var(--nav-acc)) 0 50%/100% 1px no-repeat;
+ border-left:1px solid var(--nav-acc);border-right:1px solid var(--nav-acc);transform:scaleX(0);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+nav.main a:hover{color:var(--nav-ink);--c:7px}
+nav.main a:hover:before{opacity:1;transform:translate(-50%,-8px)}
+nav.main a:hover:after{transform:scaleX(1)}
+nav.main a.active{color:var(--nav-ink);--c:9px;background-color:var(--nav-fill)!important}
+nav.main a.active:before{opacity:1;transform:translate(-50%,-8px)}
+nav.main a.active:after{transform:scaleX(1);background-image:repeating-linear-gradient(90deg,var(--nav-acc) 0 4px,transparent 4px 7px)}
+@media(max-width:900px){nav.main a:before{left:auto;right:12px;top:50%;transform:translateY(-50%)}nav.main a:hover:before,nav.main a.active:before{transform:translateY(-50%)}}
