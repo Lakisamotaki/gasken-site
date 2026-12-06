@@ -139,7 +139,7 @@ img.onload = async () => {
 
 /* secret font switch (footer "Aa") */
 (function(){
-  const N={a:'A · IBM Plex Sans + Plex Mono',b:'B · Barlow + JetBrains Mono',c:'C · Space Grotesk + Space Mono',d:'D · Archivo + Roboto Mono',e:'E · Chivo + Chivo Mono'};
+  const N={a:'A · IBM Plex Sans + Plex Mono',b:'B · Osifont (ISO drawing) + Barlow (DIN)',c:'C · Osifont everywhere',d:'D · B612 + B612 Mono (Airbus)',e:'E · Share Tech + Share Tech Mono'};
   const K=Object.keys(N),root=document.documentElement,btn=document.querySelector('.font-sw'),lab=document.querySelector('.font-name');
   if(!btn)return;
   let t;

@@ -198,10 +198,13 @@ details.lang .lang-menu a.on{box-shadow:inset 1px 0 0 var(--teal)}
 .cmp thead th.us,html[data-theme=dark] .cmp thead th.us{box-shadow:inset 0 -1px 0 var(--teal)}
 .logo-mark,.logo-mark:after{border-width:1px}
 /* font test options (secret footer switch) */
-html[data-font=b]{--sans:"Barlow",system-ui,sans-serif;--head:"Barlow",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
-html[data-font=c]{--sans:"Space Grotesk",system-ui,sans-serif;--head:"Space Grotesk",system-ui,sans-serif;--mono:"Space Mono",ui-monospace,monospace}
-html[data-font=d]{--sans:"Archivo",system-ui,sans-serif;--head:"Archivo",system-ui,sans-serif;--mono:"Roboto Mono",ui-monospace,monospace}
-html[data-font=e]{--sans:"Chivo",system-ui,sans-serif;--head:"Chivo",system-ui,sans-serif;--mono:"Chivo Mono",ui-monospace,monospace}
+@font-face{font-family:"Osifont";src:url(/osifont.woff2) format("woff2");font-display:swap}
+html[data-font=b]{--sans:"Barlow",system-ui,sans-serif;--head:"Osifont","Barlow",sans-serif;--mono:"Osifont",ui-monospace,monospace}
+html[data-font=c]{--sans:"Osifont",system-ui,sans-serif;--head:"Osifont",sans-serif;--mono:"Osifont",ui-monospace,monospace}
+html[data-font=d]{--sans:"B612",system-ui,sans-serif;--head:"B612",system-ui,sans-serif;--mono:"B612 Mono",ui-monospace,monospace}
+html[data-font=e]{--sans:"Share Tech",system-ui,sans-serif;--head:"Share Tech",system-ui,sans-serif;--mono:"Share Tech Mono",ui-monospace,monospace}
+html[data-font=b] h1,html[data-font=b] h2,html[data-font=c] h1,html[data-font=c] h2{font-weight:400;letter-spacing:0}
+html[data-font=c] body{font-size:17px}
 html[data-font] body,html[data-font] details.lang .lang-menu a{font-family:var(--sans)}
 html[data-font] h1,html[data-font] h2,html[data-font] h3,html[data-font] h4{font-family:var(--head)}
 html[data-font] .spec,html[data-font] .steps li:before{font-family:var(--mono)}
