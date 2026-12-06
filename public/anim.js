@@ -103,7 +103,27 @@ img.onload = async () => {
   finish();
 };
 })();
-/* grid scrolls at ~25% of page speed */
+/* grid scrolls at ~25% of page speed (same both directions; scroll-driven in Chrome) */
 (()=>{ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let ticking=false; const set=()=>{ document.documentElement.style.setProperty('--gy', (-window.scrollY*0.25).toFixed(1)+'px'); ticking=false; };
+  const K=0.25, root=document.documentElement;
+  const size=()=>root.style.setProperty('--gmax', (K*Math.max(0, root.scrollHeight-innerHeight)).toFixed(1)+'px');
+  size(); addEventListener('resize',size); addEventListener('load',size); new ResizeObserver(size).observe(document.body);
+  if (CSS.supports && CSS.supports('animation-timeline: scroll()')) return;
+  let ticking=false; const set=()=>{ root.style.setProperty('--gy', (-scrollY*K).toFixed(1)+'px'); ticking=false; };
   addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(set);} },{passive:true}); set(); })();
+
+/* hero depth: layers shift with mouse (desktop) and phone tilt */
+(()=>{ const hero=document.querySelector('.hero.photo'); if(!hero) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const layers=[...hero.querySelectorAll('.layer')]; let tx=0,ty=0,raf=0;
+  const apply=()=>{ raf=0; layers.forEach(l=>{ const d=+l.dataset.depth||10; l.style.transform=`translate3d(${(-tx*d).toFixed(1)}px,${(-ty*d).toFixed(1)}px,0)`; }); };
+  const set=(x,y)=>{ tx=Math.max(-1,Math.min(1,x)); ty=Math.max(-1,Math.min(1,y)); if(!raf) raf=requestAnimationFrame(apply); };
+  addEventListener('mousemove',e=>set(e.clientX/innerWidth*2-1, e.clientY/innerHeight*2-1),{passive:true});
+  let base=null;
+  const onTilt=e=>{ if(e.gamma==null) return; if(!base) base={b:e.beta,g:e.gamma}; set((e.gamma-base.g)/20,(e.beta-base.b)/20); };
+  const start=()=>addEventListener('deviceorientation',onTilt);
+  if (typeof DeviceOrientationEvent!=='undefined' && typeof DeviceOrientationEvent.requestPermission==='function'){
+    const ask=()=>{ DeviceOrientationEvent.requestPermission().then(r=>{ if(r==='granted') start(); }).catch(()=>{}); removeEventListener('touchend',ask); };
+    addEventListener('touchend',ask,{once:true});
+  } else start();
+})();
